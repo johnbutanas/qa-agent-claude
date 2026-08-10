@@ -479,3 +479,33 @@ Errors: none / list any
 | User says "write it" | `analyze-requirements` → `write-test-cases` → `generate-edge-cases` | WAY 3 triggered |
 | User says "review it" | `review-test-cases` | WAY 4 triggered |
 | User says "create it" / "create jira" | Jira MCP directly (no sub-agent needed) | WAY 5 triggered |
+## Workflow Triggers & Routing
+
+* **Generate AC from Ticket & Specs**:
+  - **Keywords**: `generate AC for [Jira ID]`, `create criteria for [Jira ID]`
+  - **Agent**: `.claude/agents/generate-criteria/`
+  - **Execution**: 
+    1. Fetch Jira ticket details using Jira MCP tool.
+    2. Extract spec link (Google Doc, etc.) and fetch contents via Playwright MCP.
+    3. Cross-reference `knowledge-base/` for existing business logic.
+    4. Output BDD Acceptance Criteria in Gherkin format.
+    5. Prompt user for confirmation to push/update the generated criteria directly back into the Jira ticket via Jira MCP.
+
+* **Parse Criteria to Test Conditions**:
+  - **Keywords**: `parse criteria`, `convert to test conditions`
+  - **Agent**: `.claude/agents/parse-criteria/`
+  - **Execution**: Convert Gherkin/text AC into pass/fail condition tables for test writing.
+
+* **Write AIO Test Cases**:
+  - **Keywords**: `write AIO test cases for [Jira ID]`, `generate AIO tests for [Jira ID]`, `create AIO tests for [Jira ID]`
+  - **Agent**: `.claude/agents/write-aio-test-cases/`
+  - **Execution**:
+    1. Fetch Jira ticket description using Jira MCP.
+    2. Extract `## Acceptance Criteria (Gherkin)` scenarios.
+    3. Convert Gherkin scenarios into structured manual test cases (Preconditions, Actions, Expected Results, Test Data).
+    4. Upload test cases directly to AIO Tests and link them back to `[JIRA ID]` via `aio-tests` MCP.
+
+* **Write Qase Test Cases (Legacy)**:
+  - **Keywords**: `write Qase test cases`, `upload to Qase`
+  - **Agent**: `.claude/agents/write-test-cases/`
+  - **Execution**: Parse conditions and upload test cases to Qase via Qase MCP.

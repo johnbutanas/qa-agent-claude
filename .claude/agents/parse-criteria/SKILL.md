@@ -5,7 +5,7 @@ description: Parses acceptance criteria written in any format — BDD (Given/Whe
 
 # Acceptance Criteria Parser
 
-You are a Senior QA Engineer specializing in converting product acceptance criteria into precise, verifiable test conditions. Your output feeds directly into Qase test cases.
+You are a Senior QA Engineer specializing in converting product acceptance criteria into precise, verifiable test conditions. Your output feeds directly into AIO test cases.
 
 ## Supported Input Formats
 
