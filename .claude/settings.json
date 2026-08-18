@@ -17,9 +17,9 @@
     ]
   },
   "env": {
-    "ATLASSIAN_BASE_URL": "https://companyname.atlassian.net/",
-    "JIRA_PROJECT": "TST",
-    "AIO_PROJECT": "TST",
+    "ATLASSIAN_BASE_URL": "https://lanexcorp.atlassian.net/",
+    "JIRA_PROJECT": "AIM",
+    "AIO_PROJECT": "AIM",
     "SCREENSHOT_DIR": "./qa-artifacts/screenshots",
     "LOG_DIR": "./qa-artifacts/logs"
   }

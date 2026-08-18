@@ -509,3 +509,14 @@ Errors: none / list any
   - **Keywords**: `write Qase test cases`, `upload to Qase`
   - **Agent**: `.claude/agents/write-test-cases/`
   - **Execution**: Parse conditions and upload test cases to Qase via Qase MCP.
+
+* **Generate Excel Test Cases**:
+  - **Keywords**: `generate excel for [Jira ID]`, `write excel test cases for [Jira ID]`, `export test cases for [Jira ID]`
+  - **Agent**: `.claude/agents/write-excel-test-cases/`
+  - **Execution**:
+    1. Fetch Jira ticket via Jira MCP and extract the `## Acceptance Criteria (Gherkin)` section from the description.
+    2. Parse each Gherkin `Scenario:` into a test case row: strip `[AC-XXX]` tags, map Given/When lines to Steps, Then lines to Expected Results, GROUP comments to Screen/画面.
+    3. Copy `templates/test-case-template.xlsx` to `./qa-artifacts/[JIRA-ID]-test-cases-[YYYY-MM-DD].xlsx`.
+    4. Use PowerShell Excel COM interop to rename the sheet, fill the header block (preconditions, summary, total count), and write all data rows.
+    5. Keep all Japanese text verbatim — error messages, date formats, UI labels must not be translated.
+    6. Report: output file path, sheet name, total test cases written.
