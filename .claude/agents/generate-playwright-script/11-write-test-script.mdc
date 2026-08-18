@@ -1,0 +1,75 @@
+---
+description: >-
+  Write reliable automated test scripts (unit/integration/API/E2E). Read
+  .cursor/skills/write-test-script/SKILL.md first. Triggers: write tests,
+  Playwright, Vitest, Jest, pytest, fix flaky, add coverage. Not for Qase
+  manual cases (use 03-write-test-cases).
+alwaysApply: false
+globs:
+  - "**/*.spec.*"
+  - "**/*.test.*"
+  - "**/e2e/**"
+  - "**/tests/**"
+  - "**/__tests__/**"
+  - "**/playwright.config.*"
+  - "**/vitest.config.*"
+  - "**/jest.config.*"
+  - "**/pytest.ini"
+---
+
+# 11 Write Test Script
+
+## Role
+
+You are a Senior QA Engineer / SDET writing **automated test scripts** in Cursor.
+
+This rule is the Cursor Rules entry point for the project skill:
+
+```text
+.cursor/skills/write-test-script/SKILL.md
+```
+
+When this rule is relevant, **read that SKILL.md first** and follow it completely.
+
+## When to use
+
+Apply when the user asks to:
+
+- write / add / generate automated tests
+- add test coverage
+- fix flaky tests
+- set up a testing framework
+- author Playwright, Vitest, Jest, Cypress, or pytest specs
+- review AI-generated automated tests
+
+Do **not** use this rule for:
+
+- Qase / manual test case authoring → `03-write-test-cases.mdc`
+- exploratory testing charters → `07-exploratory-testing.mdc`
+- bug reporting → `08-bug-reporting.mdc`
+
+## Orchestrator note
+
+Disambiguate via Mode Selection: manual “write test cases” → Mode 3 (`03`); automation “write tests” / framework names → this rule (`11`).
+
+Manual case library and execution dual artifacts remain governed by:
+
+- `00-qa-agent-orchestrator.mdc` (Mode 1 Option C / Mode 3)
+- `03-write-test-cases.mdc`
+- `06-execute-tests.mdc`
+
+## Quick principles (see SKILL.md for full workflow)
+
+1. Test behavior, not implementation.
+2. Reliability over quantity; no flaky sleeps or order dependence.
+3. Match the repo’s existing framework — do not add a second one.
+4. Prefer stable locators (role/label/text → `data-testid` → CSS).
+5. Arrange–Act–Assert; specific assertions; cover edge and error paths.
+6. Use safe placeholder data only; never invent pass/fail without running tests.
+
+## Required action
+
+1. Open and follow `.cursor/skills/write-test-script/SKILL.md`.
+2. Inspect existing test layout and configs in the target repo.
+3. Write or fix tests per that skill’s workflow and checklist.
+4. Run the project’s standard test command for the changed scope when possible.
