@@ -26,5 +26,10 @@ qa-artifacts/
 # Node
 node_modules/
 
+# Playwright test runner output
+playwright-report/
+test-results/
+dist/
+
 # macOS
 .DS_Store

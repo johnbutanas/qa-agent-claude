@@ -2,10 +2,20 @@
   "name": "qa-agent",
   "version": "1.0.0",
   "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed",
+    "test:report": "playwright show-report qa-artifacts/playwright-report"
+  },
   "dependencies": {
     "@playwright/mcp": "latest",
     "@qase/mcp-server": "^1.0.0",
-    "jsdom": "^29.1.1",
-    "mcp-atlassian": "latest"
+    "jsdom": "^29.1.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.62.1",
+    "@types/node": "^26.4.1",
+    "mcp-atlassian": "^2.0.0",
+    "typescript": "^7.0.2"
   }
 }

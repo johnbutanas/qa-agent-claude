@@ -13,7 +13,9 @@
       "mcp__jira__*",
       "mcp__jira_*",
       "mcp__aio-tests__*",
-      "mcp__aio-tests_*"
+      "mcp__aio-tests_*",
+      "mcp__figma__*",
+      "PowerShell(*)"
     ]
   },
   "env": {

@@ -510,6 +510,17 @@ Errors: none / list any
   - **Agent**: `.claude/agents/write-test-cases/`
   - **Execution**: Parse conditions and upload test cases to Qase via Qase MCP.
 
+* **Project Quality Report**:
+  - **Keywords**: `update quality report`, `fill quality report`, `generate quality report values`, `quality report this week`, `fill quality report for W[N]`
+  - **Agent**: `.claude/agents/report-quality/`
+  - **Execution**:
+    1. Determine the target week (W1–W5) from the user's prompt or today's date.
+    2. Fetch all defects from Jira by reading `issuelinks` on every Batch 1 + Batch 2 feature ticket.
+    3. Classify defects by week, severity, and category.
+    4. Compute all metric values for the Monthly Snapshot, Weekly Summary, and Category Distribution sections.
+    5. Print the computed values with cell references ready to paste into `qa-artifacts/quality-report-form.html` or the Google Sheet directly.
+    6. If the user asks to "fill the sheet" / "enter it for me" — navigate to the Google Sheet via Playwright MCP and fill numeric and dropdown cells.
+
 * **Generate Excel Test Cases**:
   - **Keywords**: `generate excel for [Jira ID]`, `write excel test cases for [Jira ID]`, `export test cases for [Jira ID]`
   - **Agent**: `.claude/agents/write-excel-test-cases/`
